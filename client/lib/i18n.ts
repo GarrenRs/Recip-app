@@ -1,0 +1,346 @@
+import { I18nManager } from "react-native";
+
+export type Language = "ar" | "en";
+
+export const translations = {
+  ar: {
+    appName: "AI Ingredients",
+    home: {
+      title: "AI Ingredients",
+      scanIngredients: "مسح المكونات بالكاميرا",
+      addIngredientsText: "إضافة مكونات نصياً",
+      recipesHistory: "سجل الوصفات",
+      shoppingList: "قائمة التسوق",
+      settings: "الإعدادات",
+      welcome: "مرحباً بك",
+      startMessage: "ابدأ بمسح المكونات المتوفرة لديك",
+    },
+    camera: {
+      title: "مسح المكونات",
+      instruction: "أظهر المكونات بوضوح",
+      capture: "التقاط",
+      torch: "الفلاش",
+      autoDetect: "كشف تلقائي",
+      gallery: "المعرض",
+      permissionTitle: "إذن الكاميرا مطلوب",
+      permissionMessage: "نحتاج الوصول للكاميرا لمسح المكونات",
+      requestPermission: "منح الإذن",
+      openSettings: "فتح الإعدادات",
+      webFallback: "شغّل التطبيق في Expo Go لاستخدام الكاميرا",
+    },
+    ingredients: {
+      title: "المكونات",
+      detected: "المكونات المكتشفة",
+      addManually: "إضافة يدوياً",
+      generateRecipes: "إنشاء وصفات",
+      noIngredients: "لا توجد مكونات",
+      addIngredient: "أضف مكون",
+      quantity: "الكمية",
+      confidence: "نسبة الثقة",
+      remove: "حذف",
+      ingredientName: "اسم المكون",
+      enterIngredient: "أدخل اسم المكون",
+    },
+    recipes: {
+      title: "الوصفات",
+      results: "نتائج الوصفات",
+      noResults: "لا توجد وصفات مطابقة",
+      matchScore: "نسبة التطابق",
+      prepTime: "وقت التحضير",
+      difficulty: "الصعوبة",
+      estimatedCost: "التكلفة التقديرية",
+      servings: "الحصص",
+      easy: "سهل",
+      medium: "متوسط",
+      hard: "صعب",
+      minutes: "دقيقة",
+      ingredientsList: "قائمة المكونات",
+      instructions: "خطوات التحضير",
+      nutrition: "القيم الغذائية",
+      calories: "سعرات حرارية",
+      substitutions: "البدائل المقترحة",
+      addToShoppingList: "إضافة إلى قائمة التسوق",
+      saveRecipe: "حفظ الوصفة",
+      share: "مشاركة",
+      adjustServings: "تعديل الحصص",
+    },
+    shopping: {
+      title: "قائمة التسوق",
+      empty: "قائمة التسوق فارغة",
+      addItems: "أضف مكونات من الوصفات",
+      totalCost: "التكلفة الإجمالية",
+      clearAll: "مسح الكل",
+      markPurchased: "تم الشراء",
+      approximatePrice: "السعر التقريبي",
+    },
+    history: {
+      title: "سجل الوصفات",
+      empty: "لا توجد وصفات محفوظة",
+      savedOn: "تم الحفظ في",
+      viewRecipe: "عرض الوصفة",
+      deleteRecipe: "حذف",
+    },
+    settings: {
+      title: "الإعدادات",
+      country: "البلد",
+      currency: "العملة",
+      language: "اللغة",
+      defaultServings: "عدد الحصص الافتراضي",
+      dietaryPreferences: "التفضيلات الغذائية",
+      halal: "حلال",
+      vegan: "نباتي",
+      vegetarian: "نباتي (مع منتجات الألبان)",
+      glutenFree: "خالي من الغلوتين",
+      dairyFree: "خالي من منتجات الألبان",
+      allergies: "الحساسيات",
+      budget: "الميزانية",
+      low: "منخفضة",
+      mediumBudget: "متوسطة",
+      high: "مرتفعة",
+      geminiAI: "Gemini AI",
+      geminiEnabled: "تفعيل Gemini AI",
+      geminiApiKey: "مفتاح API",
+      geminiWarning: "سيتم إرسال الصور إلى خوادم Google للتحليل",
+      privacy: "الخصوصية",
+      clearHistory: "مسح السجل",
+      deleteAllData: "حذف جميع البيانات",
+      about: "حول التطبيق",
+      version: "الإصدار",
+      done: "تم",
+    },
+    common: {
+      cancel: "إلغاء",
+      save: "حفظ",
+      delete: "حذف",
+      confirm: "تأكيد",
+      back: "رجوع",
+      next: "التالي",
+      loading: "جاري التحميل...",
+      error: "حدث خطأ",
+      retry: "إعادة المحاولة",
+      noData: "لا توجد بيانات",
+      search: "بحث",
+    },
+    onboarding: {
+      welcome: "مرحباً بك في AI Ingredients",
+      description: "حوّل مكوناتك إلى وصفات شهية",
+      feature1: "التقط صورة للمكونات المتوفرة",
+      feature2: "احصل على وصفات مخصصة لبلدك",
+      feature3: "تحكم بالميزانية وعدد الحصص",
+      feature4: "يعمل بدون إنترنت",
+      getStarted: "ابدأ الآن",
+      privacyNote: "خصوصيتك مهمة - الصور تُعالج محلياً",
+    },
+    categories: {
+      vegetable: "خضروات",
+      protein: "بروتين",
+      dairy: "ألبان",
+      grain: "حبوب",
+      spice: "توابل",
+      condiment: "صلصات",
+      fruit: "فواكه",
+      other: "أخرى",
+    },
+    countries: {
+      DZ: "الجزائر",
+      EG: "مصر",
+      SA: "السعودية",
+      MA: "المغرب",
+      TN: "تونس",
+      LB: "لبنان",
+      SY: "سوريا",
+      JO: "الأردن",
+      IQ: "العراق",
+      AE: "الإمارات",
+    },
+  },
+  en: {
+    appName: "AI Ingredients",
+    home: {
+      title: "AI Ingredients",
+      scanIngredients: "Scan Ingredients (Camera)",
+      addIngredientsText: "Add Ingredients (Text)",
+      recipesHistory: "Recipes History",
+      shoppingList: "Shopping List",
+      settings: "Settings",
+      welcome: "Welcome",
+      startMessage: "Start by scanning your available ingredients",
+    },
+    camera: {
+      title: "Scan Ingredients",
+      instruction: "Show ingredients clearly",
+      capture: "Capture",
+      torch: "Flash",
+      autoDetect: "Auto Detect",
+      gallery: "Gallery",
+      permissionTitle: "Camera Permission Required",
+      permissionMessage: "We need camera access to scan ingredients",
+      requestPermission: "Grant Permission",
+      openSettings: "Open Settings",
+      webFallback: "Run in Expo Go to use the camera",
+    },
+    ingredients: {
+      title: "Ingredients",
+      detected: "Detected Ingredients",
+      addManually: "Add Manually",
+      generateRecipes: "Generate Recipes",
+      noIngredients: "No ingredients",
+      addIngredient: "Add ingredient",
+      quantity: "Quantity",
+      confidence: "Confidence",
+      remove: "Remove",
+      ingredientName: "Ingredient name",
+      enterIngredient: "Enter ingredient name",
+    },
+    recipes: {
+      title: "Recipes",
+      results: "Recipe Results",
+      noResults: "No matching recipes",
+      matchScore: "Match Score",
+      prepTime: "Prep Time",
+      difficulty: "Difficulty",
+      estimatedCost: "Estimated Cost",
+      servings: "Servings",
+      easy: "Easy",
+      medium: "Medium",
+      hard: "Hard",
+      minutes: "min",
+      ingredientsList: "Ingredients List",
+      instructions: "Instructions",
+      nutrition: "Nutrition",
+      calories: "calories",
+      substitutions: "Suggested Substitutions",
+      addToShoppingList: "Add to Shopping List",
+      saveRecipe: "Save Recipe",
+      share: "Share",
+      adjustServings: "Adjust Servings",
+    },
+    shopping: {
+      title: "Shopping List",
+      empty: "Shopping list is empty",
+      addItems: "Add ingredients from recipes",
+      totalCost: "Total Cost",
+      clearAll: "Clear All",
+      markPurchased: "Purchased",
+      approximatePrice: "Approximate Price",
+    },
+    history: {
+      title: "Recipe History",
+      empty: "No saved recipes",
+      savedOn: "Saved on",
+      viewRecipe: "View Recipe",
+      deleteRecipe: "Delete",
+    },
+    settings: {
+      title: "Settings",
+      country: "Country",
+      currency: "Currency",
+      language: "Language",
+      defaultServings: "Default Servings",
+      dietaryPreferences: "Dietary Preferences",
+      halal: "Halal",
+      vegan: "Vegan",
+      vegetarian: "Vegetarian",
+      glutenFree: "Gluten-Free",
+      dairyFree: "Dairy-Free",
+      allergies: "Allergies",
+      budget: "Budget",
+      low: "Low",
+      mediumBudget: "Medium",
+      high: "High",
+      geminiAI: "Gemini AI",
+      geminiEnabled: "Enable Gemini AI",
+      geminiApiKey: "API Key",
+      geminiWarning: "Images will be sent to Google servers for analysis",
+      privacy: "Privacy",
+      clearHistory: "Clear History",
+      deleteAllData: "Delete All Data",
+      about: "About",
+      version: "Version",
+      done: "Done",
+    },
+    common: {
+      cancel: "Cancel",
+      save: "Save",
+      delete: "Delete",
+      confirm: "Confirm",
+      back: "Back",
+      next: "Next",
+      loading: "Loading...",
+      error: "An error occurred",
+      retry: "Retry",
+      noData: "No data",
+      search: "Search",
+    },
+    onboarding: {
+      welcome: "Welcome to AI Ingredients",
+      description: "Transform your ingredients into delicious recipes",
+      feature1: "Take a photo of available ingredients",
+      feature2: "Get recipes customized for your country",
+      feature3: "Control budget and servings",
+      feature4: "Works offline",
+      getStarted: "Get Started",
+      privacyNote: "Your privacy matters - images are processed locally",
+    },
+    categories: {
+      vegetable: "Vegetables",
+      protein: "Protein",
+      dairy: "Dairy",
+      grain: "Grains",
+      spice: "Spices",
+      condiment: "Condiments",
+      fruit: "Fruits",
+      other: "Other",
+    },
+    countries: {
+      DZ: "Algeria",
+      EG: "Egypt",
+      SA: "Saudi Arabia",
+      MA: "Morocco",
+      TN: "Tunisia",
+      LB: "Lebanon",
+      SY: "Syria",
+      JO: "Jordan",
+      IQ: "Iraq",
+      AE: "UAE",
+    },
+  },
+};
+
+export type TranslationKey = keyof typeof translations.ar;
+
+let currentLanguage: Language = "ar";
+
+export function setLanguage(lang: Language) {
+  currentLanguage = lang;
+  if (lang === "ar" && !I18nManager.isRTL) {
+    I18nManager.allowRTL(true);
+    I18nManager.forceRTL(true);
+  } else if (lang === "en" && I18nManager.isRTL) {
+    I18nManager.allowRTL(false);
+    I18nManager.forceRTL(false);
+  }
+}
+
+export function getLanguage(): Language {
+  return currentLanguage;
+}
+
+export function t(key: string): string {
+  const keys = key.split(".");
+  let value: any = translations[currentLanguage];
+  
+  for (const k of keys) {
+    if (value && typeof value === "object" && k in value) {
+      value = value[k];
+    } else {
+      return key;
+    }
+  }
+  
+  return typeof value === "string" ? value : key;
+}
+
+export function isRTL(): boolean {
+  return currentLanguage === "ar";
+}

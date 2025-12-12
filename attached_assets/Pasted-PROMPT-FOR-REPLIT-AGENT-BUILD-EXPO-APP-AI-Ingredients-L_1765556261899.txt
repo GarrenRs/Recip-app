@@ -1,0 +1,279 @@
+PROMPT FOR REPLIT AGENT — BUILD EXPO APP: “AI Ingredients → Local Recipe” (MVP, No paid services by default, Gemini adapter included)
+
+Project summary (one sentence):
+Build a production-ready Expo React Native application that takes photos (or typed lists) of available ingredients and instantly generates real, localized recipes using AI. The app must support country-aware recipes, budget constraints, number of servings and ages, and provide shopping suggestions. The MVP must not call any paid services by default; Gemini AI integration must be included as an optional adapter that is disabled unless GEMINI_API_KEY is provided.
+
+MUST-HAVE TECHNICAL CHOICES (use these libraries and patterns)
+
+Framework & runtime
+
+Expo managed workflow (SDK latest stable).
+
+React Native (functional components + hooks).
+
+Navigation & state
+
+@react-navigation/native + @react-navigation/stack (Stack + Modal).
+
+Context API or redux-toolkit for global state (user, settings, cache).
+
+Camera & image
+
+expo-camera for live capture.
+
+expo-image-picker for gallery imports.
+
+expo-file-system for ephemeral local image handling.
+
+AI integration
+
+Primary (optional, disabled by default): Gemini AI HTTP adapter (serverless call via fetch/axios). Provide clear env var toggle GEMINI_API_KEY and GEMINI_ENABLED=false.
+
+Default (MVP, required): On-device / free fallback:
+
+Use @tensorflow/tfjs + @tensorflow-models/mobilenet or other lightweight open-source food/ingredient classifier via tfjs-react-native. If mobilenet is insufficient, implement a hybrid fallback: basic image labeler (mobilenet) + OCR (tesseract.js) for text on packaging.
+
+If tfjs integration in Expo managed proves difficult, use a lightweight serverless free endpoint stub (local dev mode) that returns mock analysis — but implement full pipeline so switching to Gemini is trivial.
+
+HTTP & utils
+
+axios for network requests.
+
+lodash, dayjs.
+
+UI
+
+react-native-paper or native-base for robust components (choose one).
+
+Include Arabic typography via Expo Font — use Google Font "Tajawal" or "Cairo" (embed font files in assets). Provide font loading logic with expo-font.
+
+Use system fonts fallback (SF Pro / Roboto) for LTR parts.
+
+Storage
+
+expo-secure-store for storing user settings and optional API key securely (if user enters).
+
+AsyncStorage / SQLite for Recipe History & Shopping List.
+
+Accessibility & Localization
+
+Localization-ready (i18n-js or react-intl) — default language Arabic + English.
+
+RTL layout support for Arabic.
+
+ARCHITECTURE & FLOW (high-level)
+
+Onboarding & Permissions
+
+Welcome screen (brief explanation, privacy, offline behavior).
+
+Request Camera permission (expo-permissions). If denied, show fallback instructions (pick from gallery).
+
+Settings: country, currency unit, budget preference (local currency), default servings, dietary preferences (vegan, halal, allergies), use Gemini toggle (off by default).
+
+Main Screens
+
+HomeScreen: buttons: “Scan Ingredients (Camera)”, “Add Ingredients (Text)”, “Recipes History”, “Shopping List”, “Settings”.
+
+CameraScanScreen: full-screen camera preview, capture button, torch toggle, instructions overlay (“Hold steady, show items clearly”), automatic detection option (auto-capture when focus stable).
+
+IngredientEditorScreen: extracted ingredients list (editable), ability to add/remove items manually, designate quantities (optional).
+
+RecipeResultsScreen: list of candidate recipes (title, time, difficulty, estimated cost, match score). Each recipe card shows country flavor badge and budget category.
+
+RecipeDetailScreen: full recipe steps, adjusted quantities per servings & ages, nutrition estimate, substitutions, shopping list button.
+
+ShoppingListScreen: line items with approximate price (if available), ability to mark purchased, total estimated cost.
+
+HistoryScreen: previous scans & recipes saved (user opt-in).
+
+SettingsScreen: country, currency, budget unit, servings default, Gemini toggle and API key input (for advanced users), privacy controls.
+
+AI Pipeline
+
+Image capture → compress + resize (client) → convert to base64 or FormData.
+
+Local fallback processing: run mobilenet/tfjs image labeling → produce list of probable ingredients with confidence scores → perform simple normalization (singular/plural mapping, brand detection).
+
+If GEMINI_ENABLED=true: send image (or ingredient text) to Gemini API with a rich prompt including: country, budget, servings, ages, dietary prefs, converted ingredient list, request for 3 ranked recipes with ingredients, scaling instructions, shopping suggestions, and simple nutrition estimates. Receive structured JSON output.
+
+If GEMINI not enabled: use local AI + rules engine to match ingredients to a small recipe DB (embedded JSON) and to generate steps using local prompt templates + minimal on-device generation or fallback canned recipe templates.
+
+Post-processing
+
+Normalize and display results with match scores.
+
+Allow user to adjust servings/ages and re-run scaling locally (no AI call necessary for scaling).
+
+Option to save recipe, add to shopping list, or share recipe.
+
+PROMPT TEMPLATES (for Gemini API calls) — include these verbatim in code comments so developer can copy/paste
+
+Gemini Analyze Ingredients (Image → Ingredients)
+
+Prompt:
+You are an expert culinary assistant. The user has provided an image (base64). Analyze the image and return a JSON array of likely ingredients detected. For each ingredient include:
+- name (standardized English + Arabic if applicable)
+- confidence (0.0-1.0)
+- approximate visible quantity descriptor (e.g., "2 eggs", "1 large tomato", "handful of spinach")
+- category (vegetable, protein, dairy, spice, grain, condiment, other)
+
+Also correct possible OCR-detected text on packaging and return suggested normalized ingredient names.
+
+Return only valid JSON. Example output:
+{
+  "ingredients": [
+    {"name_en":"egg","name_ar":"بيض","confidence":0.97,"quantity":"2 pieces","category":"protein"},
+    ...
+  ]
+}
+
+
+Gemini Generate Recipes (Ingredients + Context → Recipes)
+
+
+Prompt:
+You are a recipe generator specialized in [country] cuisine. Input:
+- ingredients: [ ...list from previous step... ]
+- budget: {amount: 200, currency: "DZD"}  // or "low"/"medium"/"high"
+- servings: 3
+- ages: ["adult","child 6-12"]
+- dietary_preferences: ["halal","no pork","vegetarian" etc]
+- time_limit_minutes: 30
+
+Produce JSON with up to 3 ranked recipes. For each recipe include:
+- id, title_en, title_ar
+- cuisine_tag
+- match_score (0-100)
+- estimated_cost (value + currency)
+- total_prep_time_minutes
+- difficulty (easy/medium/hard)
+- ingredients_list (name, required_quantity_scaled_for_servings)
+- step_by_step_instructions (numbered)
+- nutrition_estimate (calories per serving)
+- shopping_suggestions (items missing with approximate local price hints)
+- substitution_suggestions (for missing ingredients)
+Return strict JSON only.
+
+
+UI / DESIGN SPECIFICATIONS (Arabic-focused, elegant)
+
+Global
+
+RTL layout by default for Arabic locale; toggle LTR for English.
+
+Use Tajawal or Cairo for Arabic headings; system-ui for English body.
+
+Spacing: base 16px; result cards padding 24px; corner radius 16px.
+
+Color palette (example):
+
+Primary: #007AFF
+
+Accent/Success: #34C759
+
+Warning: #FF9500
+
+Background Light: #FFFFFF
+
+Background Dark: #0A0A0A
+
+Text Light: #000000
+
+Text Dark: #FFFFFF
+
+Buttons: floating rounded buttons with subtle shadow; camera capture button emphasized (circular, primary).
+
+Animations: fade + slide transitions between camera and results; animate recipe cards on load.
+
+Camera Screen
+
+Full-screen camera preview.
+
+Instruction overlay (semi-transparent) top: “أظهر المكونات بوضوح” / “Show ingredients clearly”.
+
+Capture button at bottom center; mini thumbnail preview bottom-left of last photo; torch toggle bottom-right.
+
+Auto-detection toggle (continuous detection) top-right.
+
+Results Screen
+
+Card with ingredient list (icons), match score, quick actions (copy/share/save).
+
+Recipe list below with ranking chips (budget label, time, difficulty).
+
+Recipe detail: steps in Arabic with bullet numbers, adjustable servings control at top (plus/minus), Update button to re-scale.
+
+PWA / Web (optional) — Not needed for stores; ignore for now. Focus on native app build via Expo.
+DATA PRIVACY & COST RULES (MUST)
+
+MVP DEFAULT: GEMINI_DISABLED (no external paid calls).
+
+Images must be processed locally and removed after analysis unless user opt-in to save.
+
+If Gemini is enabled by user, show explicit consent screen describing that images will be sent to Gemini servers and may be logged per their TOS; require user action to enable.
+
+Environment variables: GEMINI_ENABLED (true/false), GEMINI_API_KEY (string).
+
+Do not embed any paid API key in repo — use .env and expo-constants to access securely.
+
+FALLBACKS & TEST DATA (important for MVP)
+
+Include a small local recipe DB JSON (100–200 entries) with multi-country tags for robust offline results.
+
+Include mock image-analysis responses for testing without Gemini or tfjs (JSON fixtures).
+
+Include unit tests for parser & scaling logic (Jest).
+
+DELIVERABLES & DOCUMENTATION (what I expect at the end)
+
+A full Expo project in a clean repo structure (screens, components, services, utils, assets).
+
+Clear README with:
+
+Setup steps (how to run in Expo Go).
+
+How to enable Gemini (set env var and provide API key).
+
+How to switch to TFJS fallback.
+
+Privacy policy text (short) to display in app.
+
+Commented code with clear TODO markers where production-grade improvements are needed.
+
+Demo video (30–60s) showing capture → ingredients extraction → recipe generation flow (can be screen recording).
+
+A simple E2E test script (optional).
+
+ADDITIONAL NON-FUNCTIONAL REQUIREMENTS
+
+Performance: compress images prior to processing (max 1024 px shorter side).
+
+Offline: basic operation using local DB (no Gemini) for immediate recipes.
+
+Accessibility: readable font sizes, contrast ratio, and touch targets >= 48px.
+
+App size: keep assets optimized; do not bundle large ML models in the managed Expo unless necessary.
+
+FINAL NOTES / PRIORITIES FOR IMPLEMENTATION (Order)
+
+Implement camera capture + image picker + permissions + UI skeleton.
+
+Implement local image classifier pipeline (tfjs mobilenet) OR mock analyzer with local recipe DB to return results.
+
+Implement IngredientEditor and RecipeResults with scaling.
+
+Add ShoppingList and History.
+
+Add Gemini adapter code but keep disabled by default; provide example analyzeWithGemini(imageBase64, context) function and comment.
+
+Polish UI, fonts, RTL support, animations.
+
+Add settings, opt-in Gemini screen, privacy consent.
+
+Prepare README, demo, and export instructions.
+
+كونوا حريصين في التطبيق على أن النسخة التجريبية MVP لا تعتمد على خدمات مدفوعة — ولكن جهّزوا الكود بشكل جاهز لتمكين Gemini لاحقًا عبر متغيّر بيئة.
+ابنوا المشروع بطريقة معيارية ومقروءة، مع نقاط توصيل واضحة لـ Gemini.
+
+End of prompt.
